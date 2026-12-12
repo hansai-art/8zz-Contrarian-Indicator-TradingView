@@ -1,0 +1,906 @@
+[
+  {
+    "time": "2026-08-16 20:48",
+    "direction": 1,
+    "strength": 1,
+    "action": "減碼觀望",
+    "ticker": "",
+    "reasoning": "預期續漲但不加資金、不虧就閃，情緒謹慎被套"
+  },
+  {
+    "time": "2026-08-17 01:04",
+    "direction": 0,
+    "strength": 1,
+    "action": "",
+    "ticker": "",
+    "reasoning": "動漫日常，與投資無關"
+  },
+  {
+    "time": "2026-08-17 09:05",
+    "direction": 1,
+    "strength": 2,
+    "action": "恐慌",
+    "ticker": "2376.TW",
+    "reasoning": "技嘉大跌8%驚慌喊叫"
+  },
+  {
+    "time": "2026-08-17 12:20",
+    "direction": 0,
+    "strength": 1,
+    "action": "",
+    "ticker": "",
+    "reasoning": "僅喊不要一直閃，情緒與標的模糊"
+  },
+  {
+    "time": "2026-08-17 12:35",
+    "direction": -1,
+    "strength": 3,
+    "action": "追買",
+    "ticker": "6187.TWO",
+    "reasoning": "亢奮喊上吧且有萬潤中探針成交單"
+  },
+  {
+    "time": "2026-08-17 19:55",
+    "direction": 0,
+    "strength": 1,
+    "action": "",
+    "ticker": "",
+    "reasoning": "明說不知道要買啥、隨便了，無明確立場"
+  },
+  {
+    "time": "2026-08-18 01:12",
+    "direction": 0,
+    "strength": 1,
+    "action": "",
+    "ticker": "",
+    "reasoning": "詢問手錶購買，生活貼文"
+  },
+  {
+    "time": "2026-08-18 09:41",
+    "direction": -1,
+    "strength": 2,
+    "action": "亢奮",
+    "ticker": "",
+    "reasoning": "喊今天穩了、台股五萬點，過度樂觀"
+  },
+  {
+    "time": "2026-08-18 10:08",
+    "direction": 1,
+    "strength": 2,
+    "action": "痛苦",
+    "ticker": "",
+    "reasoning": "不想說話、稱股票是騙人的，情緒低落"
+  },
+  {
+    "time": "2026-08-18 12:08",
+    "direction": 1,
+    "strength": 3,
+    "action": "恐慌",
+    "ticker": "",
+    "reasoning": "疑跌1500點且有多筆成交單，恐慌交易"
+  },
+  {
+    "time": "2026-08-18 17:17",
+    "direction": 1,
+    "strength": 2,
+    "action": "套牢",
+    "ticker": "",
+    "reasoning": "朋友獲利了結、自己滿手股票，痛苦被套"
+  },
+  {
+    "time": "2026-08-18 21:22",
+    "direction": 1,
+    "strength": 2,
+    "action": "恐慌",
+    "ticker": "",
+    "reasoning": "認為反彈到頭、明天將停損多檔且無停利"
+  },
+  {
+    "time": "2026-08-19 10:41",
+    "direction": 1,
+    "strength": 2,
+    "action": "套牢",
+    "ticker": "3037.TW",
+    "reasoning": "欣興下跌，哀求站起來"
+  },
+  {
+    "time": "2026-08-19 12:38",
+    "direction": 1,
+    "strength": 3,
+    "action": "減碼",
+    "ticker": "6531.TW",
+    "reasoning": "後悔未早賣愛普且有成交單，痛苦減碼"
+  },
+  {
+    "time": "2026-08-19 14:59",
+    "direction": 1,
+    "strength": 3,
+    "action": "停損",
+    "ticker": "",
+    "reasoning": "停損到不想說話、虧15%，極度痛苦"
+  },
+  {
+    "time": "2026-08-19 19:44",
+    "direction": 0,
+    "strength": 1,
+    "action": "",
+    "ticker": "",
+    "reasoning": "日常作息與焦慮，非投資訊號"
+  },
+  {
+    "time": "2026-08-19 23:21",
+    "direction": 1,
+    "strength": 2,
+    "action": "虧損",
+    "ticker": "",
+    "reasoning": "自述今天真的虧爛"
+  },
+  {
+    "time": "2026-08-20 09:16",
+    "direction": 1,
+    "strength": 3,
+    "action": "停損",
+    "ticker": "6531.TW",
+    "reasoning": "清空愛普實現70萬虧損且有成交單"
+  },
+  {
+    "time": "2026-08-20 16:49",
+    "direction": -1,
+    "strength": 2,
+    "action": "加碼",
+    "ticker": "2454.TW",
+    "reasoning": "主動加碼聯發科並想再補美光，語氣積極"
+  },
+  {
+    "time": "2026-08-20 18:32",
+    "direction": 0,
+    "strength": 1,
+    "action": "",
+    "ticker": "",
+    "reasoning": "尼古喵事件感傷，與投資無關"
+  },
+  {
+    "time": "2026-08-21 09:24",
+    "direction": -1,
+    "strength": 3,
+    "action": "追買",
+    "ticker": "6531.TW",
+    "reasoning": "後悔賣愛普馬上買回且有成交單，FOMO追回"
+  },
+  {
+    "time": "2026-08-21 17:36",
+    "direction": -1,
+    "strength": 2,
+    "action": "亢奮",
+    "ticker": "MU",
+    "reasoning": "貶低BTC、吹捧大美光，情緒亢奮"
+  },
+  {
+    "time": "2026-08-21 19:13",
+    "direction": 0,
+    "strength": 1,
+    "action": "",
+    "ticker": "",
+    "reasoning": "推廣中秋禮盒團購"
+  },
+  {
+    "time": "2026-08-21 21:24",
+    "direction": 0,
+    "strength": 1,
+    "action": "",
+    "ticker": "",
+    "reasoning": "夜市生活日常"
+  },
+  {
+    "time": "2026-08-22 02:10",
+    "direction": 0,
+    "strength": 1,
+    "action": "",
+    "ticker": "",
+    "reasoning": "週六吃藥休息日常"
+  },
+  {
+    "time": "2026-08-22 18:12",
+    "direction": 0,
+    "strength": 1,
+    "action": "",
+    "ticker": "",
+    "reasoning": "睡眠日常"
+  },
+  {
+    "time": "2026-08-22 18:43",
+    "direction": 0,
+    "strength": 1,
+    "action": "",
+    "ticker": "",
+    "reasoning": "生日祝福澄清"
+  },
+  {
+    "time": "2026-08-23 19:51",
+    "direction": 0,
+    "strength": 1,
+    "action": "",
+    "ticker": "",
+    "reasoning": "OKX聯名群組公告"
+  },
+  {
+    "time": "2026-08-24 00:23",
+    "direction": 1,
+    "strength": 2,
+    "action": "恐慌",
+    "ticker": "MU",
+    "reasoning": "覺得危險方向混亂、MU弱勢，恐慌"
+  },
+  {
+    "time": "2026-08-24 08:57",
+    "direction": 1,
+    "strength": 2,
+    "action": "痛苦",
+    "ticker": "6531.TW",
+    "reasoning": "愛普只求不虧、自述被傷太多"
+  },
+  {
+    "time": "2026-08-24 14:28",
+    "direction": 1,
+    "strength": 1,
+    "action": "套牢",
+    "ticker": "",
+    "reasoning": "向海上各位道歉，海運持股痛苦"
+  },
+  {
+    "time": "2026-08-24 17:51",
+    "direction": 0,
+    "strength": 1,
+    "action": "",
+    "ticker": "",
+    "reasoning": "出差街景日常"
+  },
+  {
+    "time": "2026-08-24 22:36",
+    "direction": 0,
+    "strength": 1,
+    "action": "",
+    "ticker": "",
+    "reasoning": "調侃投資大師朋友，情緒模糊"
+  },
+  {
+    "time": "2026-08-25 09:41",
+    "direction": 1,
+    "strength": 1,
+    "action": "套牢",
+    "ticker": "",
+    "reasoning": "長榮萬海走勢分歧，失望抱怨命運共同體"
+  },
+  {
+    "time": "2026-08-25 10:50",
+    "direction": 1,
+    "strength": 2,
+    "action": "恐慌",
+    "ticker": "",
+    "reasoning": "大盤下跌質疑牛市結束，恐慌"
+  },
+  {
+    "time": "2026-08-25 13:33",
+    "direction": 1,
+    "strength": 3,
+    "action": "痛苦",
+    "ticker": "6531.TW",
+    "reasoning": "愛普造成九成虧損且有成交單，極度痛苦"
+  },
+  {
+    "time": "2026-08-25 23:12",
+    "direction": 0,
+    "strength": 1,
+    "action": "",
+    "ticker": "",
+    "reasoning": "ChatGPT玩笑，無明確持倉動作"
+  },
+  {
+    "time": "2026-08-26 03:25",
+    "direction": 0,
+    "strength": 1,
+    "action": "",
+    "ticker": "",
+    "reasoning": "飯店隔音抱怨"
+  },
+  {
+    "time": "2026-08-26 09:31",
+    "direction": -1,
+    "strength": 2,
+    "action": "追買",
+    "ticker": "3443.TW",
+    "reasoning": "創意漲到6000後悔沒買，FOMO想再買"
+  },
+  {
+    "time": "2026-08-26 14:06",
+    "direction": -1,
+    "strength": 3,
+    "action": "追買",
+    "ticker": "3443.TW",
+    "reasoning": "搭上創意車幻想法拉利且有成交單，亢奮追買"
+  },
+  {
+    "time": "2026-08-26 20:26",
+    "direction": 0,
+    "strength": 1,
+    "action": "",
+    "ticker": "",
+    "reasoning": "飛比惜食業配"
+  },
+  {
+    "time": "2026-08-27 00:06",
+    "direction": -1,
+    "strength": 1,
+    "action": "做多",
+    "ticker": "",
+    "reasoning": "業配後表示明天可安心做多，樂觀立場"
+  },
+  {
+    "time": "2026-08-27 07:53",
+    "direction": -1,
+    "strength": 3,
+    "action": "亢奮",
+    "ticker": "NVDA",
+    "reasoning": "大奇蹟日喊穩了牛起來，極度樂觀"
+  },
+  {
+    "time": "2026-08-27 12:31",
+    "direction": 1,
+    "strength": 2,
+    "action": "痛苦",
+    "ticker": "3443.TW",
+    "reasoning": "創意下跌如被渣男玩弄，痛苦"
+  },
+  {
+    "time": "2026-08-27 23:22",
+    "direction": -1,
+    "strength": 1,
+    "action": "加碼",
+    "ticker": "3443.TW",
+    "reasoning": "順手買一點並相信創意明天漲回"
+  },
+  {
+    "time": "2026-08-28 10:15",
+    "direction": 1,
+    "strength": 2,
+    "action": "痛苦",
+    "ticker": "",
+    "reasoning": "大奇蹟日唯獨持股最爛，憤怒痛苦"
+  },
+  {
+    "time": "2026-08-28 22:01",
+    "direction": -1,
+    "strength": 2,
+    "action": "亢奮",
+    "ticker": "2327.TW",
+    "reasoning": "聽說國巨漲停太棒了，歡呼"
+  },
+  {
+    "time": "2026-08-29 02:11",
+    "direction": 1,
+    "strength": 2,
+    "action": "痛苦",
+    "ticker": "NVDA",
+    "reasoning": "NVDA下跌想退錢，痛苦"
+  },
+  {
+    "time": "2026-08-29 18:45",
+    "direction": 0,
+    "strength": 1,
+    "action": "",
+    "ticker": "",
+    "reasoning": "登機與乳糖不耐日常"
+  },
+  {
+    "time": "2026-08-30 23:11",
+    "direction": 0,
+    "strength": 1,
+    "action": "",
+    "ticker": "",
+    "reasoning": "宸曜美學醫美業配"
+  },
+  {
+    "time": "2026-08-31 00:32",
+    "direction": 1,
+    "strength": 1,
+    "action": "恐慌",
+    "ticker": "",
+    "reasoning": "戲稱星期一寧願聽不到看不到，畏懼開盤"
+  },
+  {
+    "time": "2026-08-31 08:59",
+    "direction": 1,
+    "strength": 2,
+    "action": "套牢",
+    "ticker": "",
+    "reasoning": "喊直接不給我跑，被套痛苦"
+  },
+  {
+    "time": "2026-08-31 14:28",
+    "direction": 1,
+    "strength": 2,
+    "action": "套牢",
+    "ticker": "",
+    "reasoning": "想賣賣不掉、創意擺爛，賭爛被套"
+  },
+  {
+    "time": "2026-08-31 19:25",
+    "direction": 0,
+    "strength": 1,
+    "action": "",
+    "ticker": "",
+    "reasoning": "邊界貼文僅見開頭，無法判斷"
+  },
+  {
+    "time": "2026-09-01 09:01",
+    "direction": 0,
+    "strength": 1,
+    "action": "",
+    "ticker": "",
+    "reasoning": "僅物理性阻擋，情緒模糊"
+  },
+  {
+    "time": "2026-09-01 10:06",
+    "direction": 1,
+    "strength": 2,
+    "action": "痛苦",
+    "ticker": "6531.TW",
+    "reasoning": "創意愛普如渣男，痛苦抱怨"
+  },
+  {
+    "time": "2026-09-01 12:07",
+    "direction": 0,
+    "strength": 1,
+    "action": "",
+    "ticker": "",
+    "reasoning": "SiegPath業配"
+  },
+  {
+    "time": "2026-09-01 13:38",
+    "direction": 1,
+    "strength": 3,
+    "action": "減碼",
+    "ticker": "3037.TW",
+    "reasoning": "出掉持股求欣興愛普溫柔且有成交單"
+  },
+  {
+    "time": "2026-09-01 19:14",
+    "direction": 1,
+    "strength": 2,
+    "action": "虧損",
+    "ticker": "6531.TW",
+    "reasoning": "愛普害損益仍負六十多萬，痛苦"
+  },
+  {
+    "time": "2026-09-01 23:21",
+    "direction": 1,
+    "strength": 1,
+    "action": "減碼",
+    "ticker": "",
+    "reasoning": "預感半導體展變色要改配置，謹慎恐慌"
+  },
+  {
+    "time": "2026-09-02 01:48",
+    "direction": 0,
+    "strength": 1,
+    "action": "",
+    "ticker": "",
+    "reasoning": "繩結綁法分享"
+  },
+  {
+    "time": "2026-09-02 10:14",
+    "direction": 1,
+    "strength": 1,
+    "action": "恐慌",
+    "ticker": "",
+    "reasoning": "小虧怕十一點爆殺"
+  },
+  {
+    "time": "2026-09-02 11:44",
+    "direction": -1,
+    "strength": 3,
+    "action": "加碼",
+    "ticker": "3037.TW",
+    "reasoning": "認為可補欣興且有成交單，逆勢加碼自信"
+  },
+  {
+    "time": "2026-09-02 18:56",
+    "direction": 0,
+    "strength": 1,
+    "action": "",
+    "ticker": "",
+    "reasoning": "OKX U卡業配"
+  },
+  {
+    "time": "2026-09-03 08:33",
+    "direction": 1,
+    "strength": 2,
+    "action": "攤平",
+    "ticker": "3037.TW",
+    "reasoning": "哭著想繼續攤平欣興，盤勢難玩痛苦"
+  },
+  {
+    "time": "2026-09-03 10:29",
+    "direction": 1,
+    "strength": 2,
+    "action": "套牢",
+    "ticker": "3037.TW",
+    "reasoning": "怒喊欣興V起來，被套哀求"
+  },
+  {
+    "time": "2026-09-03 13:38",
+    "direction": 1,
+    "strength": 3,
+    "action": "痛苦",
+    "ticker": "6531.TW",
+    "reasoning": "被渣男股玩弄求欣興撐住且有成交單"
+  },
+  {
+    "time": "2026-09-03 20:09",
+    "direction": 0,
+    "strength": 1,
+    "action": "",
+    "ticker": "",
+    "reasoning": "包包御守預購公告"
+  },
+  {
+    "time": "2026-09-03 20:09",
+    "direction": 0,
+    "strength": 1,
+    "action": "",
+    "ticker": "",
+    "reasoning": "同分鐘重複的包包御守預購公告"
+  },
+  {
+    "time": "2026-09-03 22:33",
+    "direction": 0,
+    "strength": 1,
+    "action": "",
+    "ticker": "",
+    "reasoning": "御守預購兼問五萬點，無明確交易"
+  },
+  {
+    "time": "2026-09-04 08:47",
+    "direction": 1,
+    "strength": 1,
+    "action": "套牢",
+    "ticker": "",
+    "reasoning": "哭求漲回昨天跌幅"
+  },
+  {
+    "time": "2026-09-04 11:02",
+    "direction": -1,
+    "strength": 1,
+    "action": "持有",
+    "ticker": "3037.TW",
+    "reasoning": "相信收盤欣興不會失望，樂觀持有"
+  },
+  {
+    "time": "2026-09-04 16:11",
+    "direction": -1,
+    "strength": 2,
+    "action": "亢奮",
+    "ticker": "3037.TW",
+    "reasoning": "欣興大V天龍歡呼好耶"
+  },
+  {
+    "time": "2026-09-04 18:25",
+    "direction": 0,
+    "strength": 1,
+    "action": "",
+    "ticker": "",
+    "reasoning": "聯邦房貸抱怨，非投資訊號"
+  },
+  {
+    "time": "2026-09-04 20:12",
+    "direction": 0,
+    "strength": 1,
+    "action": "",
+    "ticker": "",
+    "reasoning": "神奇贊助連結公告"
+  },
+  {
+    "time": "2026-09-05 00:26",
+    "direction": -1,
+    "strength": 1,
+    "action": "亢奮",
+    "ticker": "",
+    "reasoning": "僅喊穩了，樂觀自信"
+  },
+  {
+    "time": "2026-09-05 10:49",
+    "direction": 1,
+    "strength": 2,
+    "action": "虧損",
+    "ticker": "",
+    "reasoning": "全世界只有自己股票虧錢，痛苦"
+  },
+  {
+    "time": "2026-09-05 16:20",
+    "direction": 0,
+    "strength": 1,
+    "action": "",
+    "ticker": "",
+    "reasoning": "蹭錶日常"
+  },
+  {
+    "time": "2026-09-05 23:08",
+    "direction": 0,
+    "strength": 1,
+    "action": "",
+    "ticker": "",
+    "reasoning": "周邊預購與直播連結"
+  },
+  {
+    "time": "2026-09-06 18:59",
+    "direction": 0,
+    "strength": 1,
+    "action": "",
+    "ticker": "",
+    "reasoning": "人間消失玩笑，生活貼文"
+  },
+  {
+    "time": "2026-09-07 09:26",
+    "direction": -1,
+    "strength": 3,
+    "action": "追買",
+    "ticker": "3037.TW",
+    "reasoning": "捧場買欣興且有成交單，喜歡漲的股票"
+  },
+  {
+    "time": "2026-09-07 11:06",
+    "direction": -1,
+    "strength": 3,
+    "action": "追高",
+    "ticker": "1815.TW",
+    "reasoning": "明說追高富喬且有成交單"
+  },
+  {
+    "time": "2026-09-07 23:03",
+    "direction": 1,
+    "strength": 2,
+    "action": "套牢",
+    "ticker": "",
+    "reasoning": "大漲但持股多檔深虧，越看越燥"
+  },
+  {
+    "time": "2026-09-08 00:11",
+    "direction": 1,
+    "strength": 1,
+    "action": "痛苦",
+    "ticker": "",
+    "reasoning": "股友奮戰後開捕蝦船，苦中作樂"
+  },
+  {
+    "time": "2026-09-08 09:10",
+    "direction": 1,
+    "strength": 2,
+    "action": "痛苦",
+    "ticker": "1815.TW",
+    "reasoning": "富喬走勢不如預期連喊為什麼"
+  },
+  {
+    "time": "2026-09-08 10:14",
+    "direction": 1,
+    "strength": 3,
+    "action": "誤買",
+    "ticker": "1815.TW",
+    "reasoning": "賣按成買想認錯賣掉且有成交單"
+  },
+  {
+    "time": "2026-09-08 13:40",
+    "direction": 1,
+    "strength": 3,
+    "action": "誤買",
+    "ticker": "1815.TW",
+    "reasoning": "賣變買141元，獲利變搞笑且有成交單"
+  },
+  {
+    "time": "2026-09-08 20:24",
+    "direction": 0,
+    "strength": 1,
+    "action": "",
+    "ticker": "",
+    "reasoning": "徵求業配網路梗"
+  },
+  {
+    "time": "2026-09-09 00:57",
+    "direction": 1,
+    "strength": 2,
+    "action": "減碼",
+    "ticker": "",
+    "reasoning": "緊張想在美聯儲開獎前減碼"
+  },
+  {
+    "time": "2026-09-09 09:22",
+    "direction": -1,
+    "strength": 2,
+    "action": "亢奮",
+    "ticker": "3037.TW",
+    "reasoning": "欣興近解套喊衝啊，歡呼"
+  },
+  {
+    "time": "2026-09-09 11:13",
+    "direction": 0,
+    "strength": 1,
+    "action": "",
+    "ticker": "",
+    "reasoning": "無聊盤等開獎兼節目通知"
+  },
+  {
+    "time": "2026-09-09 23:05",
+    "direction": 0,
+    "strength": 1,
+    "action": "",
+    "ticker": "",
+    "reasoning": "薄冰姊玩笑影片"
+  },
+  {
+    "time": "2026-09-10 02:53",
+    "direction": 0,
+    "strength": 1,
+    "action": "",
+    "ticker": "",
+    "reasoning": "iPhone Duo消費玩笑"
+  },
+  {
+    "time": "2026-09-10 09:18",
+    "direction": 1,
+    "strength": 3,
+    "action": "減碼",
+    "ticker": "",
+    "reasoning": "覺得怪先慢慢閃且有成交單，恐慌減碼"
+  },
+  {
+    "time": "2026-09-10 12:32",
+    "direction": 1,
+    "strength": 2,
+    "action": "痛苦",
+    "ticker": "2454.TW",
+    "reasoning": "聯發科翻紅上漲，錯過痛苦"
+  },
+  {
+    "time": "2026-09-10 12:47",
+    "direction": 0,
+    "strength": 1,
+    "action": "",
+    "ticker": "",
+    "reasoning": "神來也德州撲克業配"
+  },
+  {
+    "time": "2026-09-10 22:43",
+    "direction": -1,
+    "strength": 1,
+    "action": "看空",
+    "ticker": "",
+    "reasoning": "自信台股要崩、還有一波大的，語氣挑釁"
+  },
+  {
+    "time": "2026-09-11 08:59",
+    "direction": 1,
+    "strength": 3,
+    "action": "買進",
+    "ticker": "0050.TW",
+    "reasoning": "利率開獎前漲不上去，偷買0050成交，情緒無奈"
+  },
+  {
+    "time": "2026-09-11 12:16",
+    "direction": 1,
+    "strength": 1,
+    "action": "痛苦",
+    "ticker": "",
+    "reasoning": "稱股票是走投無路的人玩的"
+  },
+  {
+    "time": "2026-09-11 20:08",
+    "direction": 0,
+    "strength": 1,
+    "action": "",
+    "ticker": "",
+    "reasoning": "蘇格登威士忌業配"
+  },
+  {
+    "time": "2026-09-12 11:02",
+    "direction": -1,
+    "strength": 2,
+    "action": "追買",
+    "ticker": "",
+    "reasoning": "老師挑三檔直接買下去，盲目自信跟買"
+  },
+  {
+    "time": "2026-09-12 13:06",
+    "direction": -1,
+    "strength": 1,
+    "action": "亢奮",
+    "ticker": "",
+    "reasoning": "預言星期一會是開心的一天，樂觀"
+  },
+  {
+    "time": "2026-09-12 15:09",
+    "direction": 0,
+    "strength": 1,
+    "action": "",
+    "ticker": "",
+    "reasoning": "實體書日常"
+  },
+  {
+    "time": "2026-09-12 19:46",
+    "direction": 1,
+    "strength": 1,
+    "action": "痛苦",
+    "ticker": "",
+    "reasoning": "少年股神破產找退路，苦笑"
+  },
+  {
+    "time": "2026-09-12 22:03",
+    "direction": -1,
+    "strength": 3,
+    "action": "抽籤",
+    "ticker": "",
+    "reasoning": "到處借錢湊220萬抽籤求翻身，極端槓桿FOMO"
+  },
+  {
+    "time": "2026-09-14 00:41",
+    "direction": 0,
+    "strength": 1,
+    "action": "",
+    "ticker": "",
+    "reasoning": "主力操控漫畫，無自身交易"
+  },
+  {
+    "time": "2026-09-14 08:51",
+    "direction": 1,
+    "strength": 1,
+    "action": "恐慌",
+    "ticker": "",
+    "reasoning": "看起來準備崩一波、綁手，恐慌"
+  },
+  {
+    "time": "2026-09-14 09:14",
+    "direction": 1,
+    "strength": 2,
+    "action": "減碼",
+    "ticker": "00631L.TW",
+    "reasoning": "正二減碼補原油、怕升息崩盤沒錢補貨"
+  },
+  {
+    "time": "2026-09-14 09:14",
+    "direction": 1,
+    "strength": 3,
+    "action": "減碼",
+    "ticker": "00631L.TW",
+    "reasoning": "同文照片版且有正二原油成交單，恐慌減碼"
+  },
+  {
+    "time": "2026-09-14 18:51",
+    "direction": 0,
+    "strength": 1,
+    "action": "",
+    "ticker": "",
+    "reasoning": "iPhone Duo玩笑"
+  },
+  {
+    "time": "2026-09-15 08:46",
+    "direction": 1,
+    "strength": 1,
+    "action": "減碼",
+    "ticker": "00631L.TW",
+    "reasoning": "建議刪App或賣掉正二再刪，畏懼盤勢"
+  },
+  {
+    "time": "2026-09-15 12:50",
+    "direction": 1,
+    "strength": 2,
+    "action": "痛苦",
+    "ticker": "00410A.TW",
+    "reasoning": "00410A未被打敗、喊復仇，挫敗痛苦"
+  },
+  {
+    "time": "2026-09-15 19:33",
+    "direction": 0,
+    "strength": 1,
+    "action": "",
+    "ticker": "",
+    "reasoning": "僅問是不是要被賣掉了，情緒模糊"
+  }
+]

@@ -2581,6 +2581,14 @@ expiredNow = isSignalExpired and (bar_index == 0 or not isSignalExpired[1])
 bool flipSignalNow = false
 bool addSignalNow = false
 bool filteredSignalNow = false
+bool flipUpHistNow = false
+bool flipDownHistNow = false
+bool addUpHistNow = false
+bool addDownHistNow = false
+// Labels are capped at 500 by TradingView; keep tooltips only for the most
+// recent events and draw every historical arrow with plotshape instead,
+// so older arrows are never garbage-collected as events accumulate.
+int labelKeepCount = 100
 int alertDir = 0
 var string lastFilterText = "等待事件"
 
@@ -2639,25 +2647,36 @@ if array.size(evt_time) > 0
                     flipDir := d
                     totalFlips += 1
                     flipSignalNow := true
+                    if i < array.size(evt_time) - labelKeepCount
+                        if d == 1
+                            flipUpHistNow := true
+                        else
+                            flipDownHistNow := true
                     labelSize = s == 3 ? size.huge : s == 2 ? size.large : size.normal
-                    if d == 1
-                        label.new(bar_index, low - gap, "▲",
-                             color=color.new(color.black, 100),
-                             textcolor=#00E676,
-                             style=label.style_label_up,
-                             size=labelSize,
-                             tooltip=richTip)
-                    else
-                        label.new(bar_index, high + gap, "▼",
-                             color=color.new(color.black, 100),
-                             textcolor=#FF1744,
-                             style=label.style_label_down,
-                             size=labelSize,
-                             tooltip=richTip)
+                    if i >= array.size(evt_time) - labelKeepCount
+                        if d == 1
+                            label.new(bar_index, low - gap, "▲",
+                                 color=color.new(color.black, 100),
+                                 textcolor=#00E676,
+                                 style=label.style_label_up,
+                                 size=labelSize,
+                                 tooltip=richTip)
+                        else
+                            label.new(bar_index, high + gap, "▼",
+                                 color=color.new(color.black, 100),
+                                 textcolor=#FF1744,
+                                 style=label.style_label_down,
+                                 size=labelSize,
+                                 tooltip=richTip)
                 else
                     posCount := math.min(posCount + 1, maxPyramid)
                     addSignalNow := true
-                    if showDots
+                    if i < array.size(evt_time) - labelKeepCount
+                        if d == 1
+                            addUpHistNow := true
+                        else
+                            addDownHistNow := true
+                    if showDots and i >= array.size(evt_time) - labelKeepCount
                         dotCol = d == 1 ? color.new(#00E676, 50) : color.new(#FF1744, 50)
                         dotY = d == 1 ? low - gap * 2 : high + gap * 2
                         label.new(bar_index, dotY, d == 1 ? "▲" : "▼",
@@ -2668,13 +2687,20 @@ if array.size(evt_time) > 0
                              tooltip=richTip)
             else
                 filteredSignalNow := true
-                if showFilteredMarks
+                if showFilteredMarks and i >= array.size(evt_time) - labelKeepCount
                     label.new(bar_index, d == 1 ? low - gap : high + gap, "×",
                          color=color.new(color.black, 100),
                          textcolor=color.new(color.gray, 0),
                          style=d == 1 ? label.style_label_up : label.style_label_down,
                          size=size.small,
                          tooltip=tip + "\n原始事件遭濾網擋下\n" + filterText)
+
+// Every historical arrow is drawn with plotshape (no 500-label cap);
+// labels above only carry tooltips for the most recent events.
+plotshape(flipUpHistNow, title="偏多翻轉 ▲", style=shape.triangleup, location=location.belowbar, color=#00E676, size=size.normal)
+plotshape(flipDownHistNow, title="偏空翻轉 ▼", style=shape.triangledown, location=location.abovebar, color=#FF1744, size=size.normal)
+plotshape(showDots and addUpHistNow, title="偏多加倉", style=shape.circle, location=location.belowbar, color=color.new(#00E676, 50), size=size.tiny)
+plotshape(showDots and addDownHistNow, title="偏空加倉", style=shape.circle, location=location.abovebar, color=color.new(#FF1744, 50), size=size.tiny)
 
 color bgCol = na
 if showBg and effectiveDir == 1

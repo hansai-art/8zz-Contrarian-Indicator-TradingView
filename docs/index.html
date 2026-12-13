@@ -579,11 +579,20 @@
     return (arr || []).map(p => ({ x: p.date, y: p.value }));
   }
 
+  function initModeC() {
+    const c = ((window._data || {}).stats || {}).mode_c;
+    const el = $('mode-c-summary');
+    if (!c || !el) return;
+    el.innerHTML = '<strong style="color:#ffab00">Mode C 痛苦加碼（實際操作法）</strong>：只在她恐慌痛苦時買進、連續痛苦就持續加碼攤低成本，情緒翻轉亢奮時全數賣出，不做空。'
+      + ` 共 ${c.episodes} 個波段，${c.wins} 勝 ${c.losses} 敗，勝率 ${c.win_rate}%，平均每波段 ${c.avg_pnl_pct >= 0 ? '+' : ''}${c.avg_pnl_pct}%，資產 100 → ${c.final_equity}，最差波段 ${c.worst_pct}%。目前進行中波段已加碼 ${c.open_buys} 次。`;
+  }
+
   function initEquityChart() {
     const curves = (window._data || {}).equity_curves || {};
     const bData    = toXY(curves.mode_b);
     const aData    = toXY(curves.mode_a);
     const benchData = toXY(curves.benchmark_0050);
+    const cData = toXY(curves.mode_c);
 
     equityChartObj = new Chart($('equityChart'), {
       type: 'line',
@@ -608,6 +617,16 @@
             tension: 0,
             pointRadius: aData.length <= 30 ? 4 : 2,
             borderWidth: 2,
+          },
+          {
+            label: 'Mode C（痛苦加碼・只做多）',
+            data: cData,
+            borderColor: 'rgba(255,171,0,0.95)',
+            backgroundColor: 'transparent',
+            fill: false,
+            tension: 0,
+            pointRadius: 2,
+            borderWidth: 2.5,
           },
           {
             label: '0050 買入持有',
@@ -693,7 +712,8 @@
     }
   }
 
-  initEquityChart();
+  initModeC();
+      initEquityChart();
   initSensitivityTable();
   // Default to Mode B
   switchMode('b');

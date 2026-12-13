@@ -788,6 +788,49 @@ def build_stats(events: list[dict]) -> dict:
     }
 
 
+
+def compute_mode_c(events: list[dict]) -> dict:
+    """Mode C 痛苦加碼 (long-only scale-in).
+
+    How the indicator is actually traded profitably: only buy panic,
+    never short euphoria. Each consecutive bullish (her panic) event
+    adds one unit, lowering average cost while she keeps hurting;
+    exit the whole position when emotion flips bearish (she turns
+    euphoric / chasing). One episode = one trade.
+    """
+    from collections import Counter
+    episodes, cur = [], []
+    for e in events:
+        if e["direction"] == 1:
+            cur.append(e)
+        elif cur:
+            episodes.append(cur); cur = []
+    open_episode = cur or None
+    trades, curve, equity = [], [], 100.0
+    for ep in episodes:
+        tick = Counter(e["ticker"] for e in ep).most_common(1)[0][0]
+        buys = [e for e in ep if e["ticker"] == tick and e.get("entry_price")]
+        if not buys or not buys[-1].get("exit_price"):
+            continue
+        avg_cost = sum(e["entry_price"] for e in buys) / len(buys)
+        pnl = (buys[-1]["exit_price"] / avg_cost - 1) * 100
+        equity *= 1 + pnl / 100
+        trades.append({"start": ep[0]["date"], "ticker": tick,
+                       "buys": len(buys), "pnl_pct": round(pnl, 2)})
+        curve.append({"date": buys[-1]["exit_date"], "value": round(equity, 2)})
+    wins = sum(1 for x in trades if x["pnl_pct"] > 0)
+    return {
+        "episodes": len(trades), "wins": wins,
+        "losses": len(trades) - wins,
+        "win_rate": round(wins / len(trades) * 100, 1) if trades else 0,
+        "avg_pnl_pct": round(sum(x["pnl_pct"] for x in trades) / len(trades), 2) if trades else 0,
+        "final_equity": round(equity, 1),
+        "worst_pct": min((x["pnl_pct"] for x in trades), default=0),
+        "open_buys": len(open_episode) if open_episode else 0,
+        "trades": trades, "curve": curve,
+    }
+
+
 def build_equity_curves(
     events: list[dict],
     all_prices: dict[str, dict[str, float]],
@@ -939,6 +982,12 @@ def main() -> None:
         )
 
     equity_curves = build_equity_curves(events, all_prices)
+    mode_c = compute_mode_c(events)
+    stats["mode_c"] = {k: v for k, v in mode_c.items() if k != "curve"}
+    equity_curves["mode_c"] = mode_c["curve"]
+    print(f"   Mode C (痛苦加碼): {mode_c['episodes']} episodes "
+          f"{mode_c['wins']}W/{mode_c['losses']}L win {mode_c['win_rate']}% "
+          f"avg {mode_c['avg_pnl_pct']:+.2f}% equity {mode_c['final_equity']}")
 
     output = {
         "stats": stats,

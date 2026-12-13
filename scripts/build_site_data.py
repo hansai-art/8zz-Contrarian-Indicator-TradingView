@@ -474,60 +474,48 @@ def fetch_all_prices(events: list[dict], first_dt: datetime, last_dt: datetime) 
     for ticker in tickers:
         if all_prices[ticker]:
             continue
-        if fallback_prices:
-            print(f"  WARNING: No data for {ticker}; using {FALLBACK_TICKER} as fallback.")
-            all_prices[ticker] = fallback_prices
-        else:
-            print(f"  WARNING: No data for {ticker}; fallback ticker {FALLBACK_TICKER} also unavailable.")
+        # Never substitute 0050 prices for an explicit stock ticker: that
+        # silently computes the outcome on the wrong asset. Leave it empty
+        # so the event is reported as unknown instead.
+        print(f"  WARNING: No price data for {ticker}; its events will be unknown.")
 
     return all_prices
 
 
 def nearest_close(prices: dict[str, float], target_dt: datetime) -> tuple[str | None, float | None]:
     """
-    Find the most recent completed bar's close BEFORE target_dt.
+    First completed bar close at/after target_dt.
 
-    When someone posts on FB they have ALREADY traded, so the correct entry
-    price is the close of the bar that COMPLETED just before the post time
-    (the "previous bar" — one step back from the bar currently open).
-
-    Search order (backward):
-      1. 30m keys (16 chars): step back one 30m boundary, then scan back 8 h
-      2. 1h keys  (13 chars): checked on exact-hour boundaries during step 1
-      3. Daily keys (10 chars): fallback, searches backward up to 8 days
+    A post is only actionable once it exists, so entry (and flip exit) use
+    the next bar close after the post time, not the previous bar. Using the
+    previous bar made fast flips enter and exit at the identical price
+    (pnl exactly 0, counted "flat" and excluded from the win rate).
     """
     if target_dt.tzinfo is None:
         target_utc = target_dt.replace(tzinfo=timezone.utc)
     else:
         target_utc = target_dt.astimezone(timezone.utc)
 
-    # Snap to the START of the 30m bar currently open at target time
-    current_30m_start = target_utc.replace(
-        minute=0 if target_utc.minute < 30 else 30,
-        second=0,
-        microsecond=0,
-    )
-    # "Previous bar" = bar that JUST closed, one step back
-    prev_30m = current_30m_start - timedelta(minutes=30)
-
-    # Scan backward from the previous bar (up to 16 extra steps = 8 h total)
+    # First 30m boundary at/after the post time, scan forward 8 h.
+    start = target_utc.replace(second=0, microsecond=0)
+    if start.minute % 30 or start < target_utc:
+        start += timedelta(minutes=30 - start.minute % 30)
     for step in range(17):
-        t = prev_30m - timedelta(minutes=30 * step)
-        k30 = t.strftime("%Y-%m-%dT%H:%M")
-        if k30 in prices:
-            return k30, prices[k30]
-        # On exact hours, also try the 1h key
-        if t.minute == 0:
-            k1h = t.strftime("%Y-%m-%dT%H:%M")
-            if k1h in prices:
-                return k1h, prices[k1h]
+        t = start + timedelta(minutes=30 * step)
+        k = t.strftime("%Y-%m-%dT%H:%M")
+        if k in prices:
+            return k, prices[k]
 
-    # Daily fallback — search FORWARD (same or next trading day's close).
-    # For events older than 60 days we only have daily data; using the
-    # same-day close (after the post's intraday move) is the correct
-    # contrarian entry for those events.
+    # Daily fallback: same or next trading day.
     for delta in range(8):
         d = (target_utc + timedelta(days=delta)).strftime("%Y-%m-%d")
+        if d in prices:
+            return d, prices[d]
+
+    # Open-position exit lookup passes "today"; on weekends there is no
+    # forward bar, so use the most recent daily close.
+    for delta in range(1, 15):
+        d = (target_utc - timedelta(days=delta)).strftime("%Y-%m-%d")
         if d in prices:
             return d, prices[d]
 
@@ -542,11 +530,13 @@ def compute_outcomes_mode_b(events: list[dict], all_prices: dict[str, dict[str, 
     stay open until the same reversal — they do NOT close each other.
     Fills: entry_date, entry_price, exit_date, exit_price, pnl_pct, outcome.
     """
-    flips = [e for e in events if e["is_flip"]]
+    # Compute entry/exit for every event, not only flips, so the dashboard
+    # table has no blank rows. Headline stats still use flips only.
+    flips = events
     today = datetime.now(timezone.utc)
 
     def find_exit_idx(i: int) -> int | None:
-        """Return index of the next flip whose direction differs from flips[i]."""
+        """Return index of the next event whose direction differs."""
         for j in range(i + 1, len(flips)):
             if flips[j]["direction"] != flips[i]["direction"]:
                 return j
@@ -599,12 +589,8 @@ def compute_outcomes_mode_b(events: list[dict], all_prices: dict[str, dict[str, 
             flip["outcome"] = "open"
         elif pnl_pct > 0:
             flip["outcome"] = "win"
-        elif pnl_pct < 0 and flip["direction"] == -1:
-            # Only bearish (short) signals count as a loss when wrong;
-            # bullish (long) signals that fall slightly are treated as flat.
+        elif pnl_pct < 0:
             flip["outcome"] = "loss"
-        elif pnl_pct < 0 and flip["direction"] == 1:
-            flip["outcome"] = "flat"
         else:
             flip["outcome"] = "flat"
 
@@ -623,7 +609,7 @@ def compute_outcomes_mode_a(
     Fills: exit_date_a, exit_price_a, pnl_pct_a, outcome_a.
     Uses entry_date already set by Mode B; recomputes if missing.
     """
-    flips = [e for e in events if e["is_flip"]]
+    flips = events
 
     for flip in flips:
         prices = all_prices.get(flip["ticker"], {})
@@ -689,10 +675,8 @@ def compute_outcomes_mode_a(
 
         if pnl_pct_a > 0:
             flip["outcome_a"] = "win"
-        elif pnl_pct_a < 0 and flip["direction"] == -1:
+        elif pnl_pct_a < 0:
             flip["outcome_a"] = "loss"
-        elif pnl_pct_a < 0 and flip["direction"] == 1:
-            flip["outcome_a"] = "flat"
         else:
             flip["outcome_a"] = "flat"
 
@@ -710,8 +694,8 @@ def _build_mode_stats(
     losses = [f for f in resolved if f[outcome_key] == "loss"]
     open_flips = [f for f in flips if f.get(outcome_key) == "open"]
 
-    # Denominator: wins + losses + open (flat = 0% or long-side miss, excluded from rate)
-    denom = len(wins) + len(losses) + len(open_flips)
+    # Denominator: resolved wins + losses only. Open/flat are not wins or losses.
+    denom = len(wins) + len(losses)
     win_rate = len(wins) / denom * 100 if denom else 0
     pnls = [p for f in resolved if (p := _finite_float(f.get(pnl_key))) is not None]
     avg_pnl = sum(pnls) / len(pnls) if pnls else 0
@@ -736,6 +720,7 @@ def _build_mode_stats(
         "open_flips": len(open_flips),
         "wins": len(wins),
         "losses": len(losses),
+        "flats": len([f for f in resolved if f[outcome_key] == "flat"]),
         "win_rate": round(win_rate, 1),
         "avg_pnl_pct": round(avg_pnl, 2),
         "bullish_flips": len(bullish),

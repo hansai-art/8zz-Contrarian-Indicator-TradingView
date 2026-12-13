@@ -439,7 +439,7 @@
 
   <footer>
     免責聲明：本頁面僅供學術研究與娛樂用途，不構成任何投資建議。<br>
-    報酬率以各事件指定的標的計算；無法辨識標的時以 0050.TW（元大台灣50）代替。<br>
+    報酬率以各事件指定的標的計算；貼文未提及標的時以 0050.TW（元大台灣50）作為大盤代理，標的欄會以淡色顯示。指定標的查無價格資料時標示「無價格資料」，不用 0050 代替。勝率 = 勝 ÷（勝＋敗），只計已結算的翻轉訊號，偏多與偏空同等計算，進行中不計入。<br>
     <strong>Mode A</strong> = 固定 <span id="footer-hold-bars">14</span> 根交易日出場&ensp;|&ensp;<strong>Mode B</strong> = 翻轉訊號出場（持有至下一次方向翻轉）
   </footer>
 </div><!-- /container -->
@@ -691,7 +691,7 @@
 
   initEquityChart();
   initSensitivityTable();
-  // Default to Mode B (higher win rate 81.5%)
+  // Default to Mode B
   switchMode('b');
 
   // ── Table rendering ─────────────────────────────────────────────────────────
@@ -700,6 +700,7 @@
     if (o === 'loss')    return '<span class="badge badge-red">敗</span>';
     if (o === 'open')    return '<span class="badge badge-yellow">進行中</span>';
     if (o === 'flat')    return '<span class="badge badge-muted">持平</span>';
+    if (o === 'unknown') return '<span class="badge badge-muted">無價格資料</span>';
     return '<span class="badge badge-muted">—</span>';
   }
 
@@ -742,18 +743,18 @@
           <td style="text-align:center">${flipMark}</td>
           <td class="hide-mobile" style="white-space:nowrap">${formatBarKey(e.entry_date)}</td>
           <td class="col-mode-b hide-mobile" style="white-space:nowrap;${showA?'display:none':''}">
-            ${e.is_flip ? formatBarKey(e.exit_date) : '—'}
+            ${formatBarKey(e.exit_date)}
           </td>
-          ${pnlCell(e.is_flip ? e.pnl_pct : null, 'col-mode-b' + (showA ? '" style="display:none' : ''))}
+          ${pnlCell(e.pnl_pct, 'col-mode-b' + (showA ? '" style="display:none' : ''))}
           <td class="col-mode-b"${showA?' style="display:none"':''}>
-            ${e.is_flip ? outcomeBadge(e.outcome) : '—'}
+            ${outcomeBadge(e.outcome)}
           </td>
           <td class="col-mode-a hide-mobile" style="white-space:nowrap;${!showA?'display:none':''}">
-            ${e.is_flip ? formatBarKey(e.exit_date_a) : '—'}
+            ${formatBarKey(e.exit_date_a)}
           </td>
-          ${pnlCell(e.is_flip ? e.pnl_pct_a : null, 'col-mode-a' + (!showA ? '" style="display:none' : ''))}
+          ${pnlCell(e.pnl_pct_a, 'col-mode-a' + (!showA ? '" style="display:none' : ''))}
           <td class="col-mode-a"${!showA?' style="display:none"':''}>
-            ${e.is_flip ? outcomeBadge(e.outcome_a) : '—'}
+            ${outcomeBadge(e.outcome_a)}
           </td>
         </tr>`;
     });
@@ -772,7 +773,6 @@
       if (dir !== 'all' && String(e.direction) !== dir) return false;
       if (str !== 'all' && String(e.strength) !== str) return false;
       if (outcome !== 'all') {
-        if (!e.is_flip) return false;
         const oc = getOutcome(e, currentMode);
         if (oc !== outcome) return false;
       }

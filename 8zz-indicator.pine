@@ -2562,6 +2562,15 @@ var float pnlSumB = 0.0
 var int totalFlips = 0
 var int[] recentB = array.new_int(0)
 var int totalHoldBarsB = 0
+// Mode C 痛苦加碼: long-only, buy strength>=2 panic only below avg cost,
+// each add larger (strength x 1.5^n), exit only on strength>=2 euphoria.
+var float cUnits = 0.0
+var float cCost = 0.0
+var int cAdds = 0
+var int winsC = 0
+var int lossesC = 0
+var float pnlSumC = 0.0
+var float equityC = 100.0
 
 trendLongOk = close > emaBasis and emaBasis >= emaBasis[1]
 trendShortOk = close < emaBasis and emaBasis <= emaBasis[1]
@@ -2585,6 +2594,8 @@ bool flipUpHistNow = false
 bool flipDownHistNow = false
 bool addUpHistNow = false
 bool addDownHistNow = false
+bool modeCBuyNow = false
+bool modeCSellNow = false
 // Labels are capped at 500 by TradingView; keep tooltips only for the most
 // recent events and draw every historical arrow with plotshape instead,
 // so older arrows are never garbage-collected as events accumulate.
@@ -2618,6 +2629,26 @@ if array.size(evt_time) > 0
             filterStatusText = "濾網: " + filterText
             positionText = d == 1 ? "建議買入: " + str.tostring(baseRiskPct * positionFactor(score), "#.0") + "% (依強度)" : "建議賣出: " + str.tostring(sellBatchPct, "#.0") + "% / 次"
             richTip = tip + "\n" + scoreText + "\n" + filterStatusText + "\n" + positionText
+
+            // Mode C (independent of filters)
+            if d == 1 and s >= 2 and (cUnits == 0 or close < cCost / cUnits)
+                wC = s * math.pow(1.5, cAdds)
+                cUnits += wC
+                cCost += wC * close
+                cAdds += 1
+                modeCBuyNow := true
+            if d == -1 and s >= 2 and cUnits > 0
+                pnlC = (close / (cCost / cUnits) - 1) * 100
+                pnlSumC += pnlC
+                equityC *= 1 + pnlC / 100
+                if pnlC > 0
+                    winsC += 1
+                else
+                    lossesC += 1
+                cUnits := 0.0
+                cCost := 0.0
+                cAdds := 0
+                modeCSellNow := true
 
             lastFilterText := filterText
             if passFilters
@@ -2701,6 +2732,9 @@ plotshape(flipUpHistNow, title="偏多翻轉 ▲", style=shape.triangleup, locat
 plotshape(flipDownHistNow, title="偏空翻轉 ▼", style=shape.triangledown, location=location.abovebar, color=#FF1744, size=size.normal)
 plotshape(showDots and addUpHistNow, title="偏多加倉", style=shape.circle, location=location.belowbar, color=color.new(#00E676, 50), size=size.tiny)
 plotshape(showDots and addDownHistNow, title="偏空加倉", style=shape.circle, location=location.abovebar, color=color.new(#FF1744, 50), size=size.tiny)
+plotshape(modeCBuyNow, title="Mode C 痛苦加碼買入", style=shape.labelup, location=location.belowbar, color=#FFAB00, textcolor=color.black, size=size.small, text="C買")
+plotshape(modeCSellNow, title="Mode C 亢奮賣出", style=shape.labeldown, location=location.abovebar, color=#FFAB00, textcolor=color.black, size=size.small, text="C賣")
+plot(cUnits > 0 ? cCost / cUnits : na, title="Mode C 平均成本", color=#FFAB00, style=plot.style_linebr, linewidth=2)
 
 color bgCol = na
 if showBg and effectiveDir == 1
@@ -2735,7 +2769,7 @@ positionPctText = str.tostring((posCount * 100.0) / maxPyramid, "#.0")
 
 if showPanel
     pos = panelPos == "右上" ? position.top_right : position.bottom_right
-    var table t = table.new(pos, 2, 13, bgcolor=color.new(#111111, 5), border_color=color.new(#555555, 0), border_width=1)
+    var table t = table.new(pos, 2, 14, bgcolor=color.new(#111111, 5), border_color=color.new(#555555, 0), border_width=1)
     if barstate.islast
         dashboardDirectionLabel = effectiveDir == 1 ? "偏多 ▲" : effectiveDir == -1 ? "偏空 ▼" : isSignalExpired ? "訊號過期" : "等訊號"
         dirCol = effectiveDir == 1 ? #00E676 : effectiveDir == -1 ? #FF1744 : color.gray
@@ -2747,8 +2781,11 @@ if showPanel
         wrColB = winRateB >= 60 ? #00E676 : winRateB >= 40 ? #ffeb3b : #FF1744
         qualityCol = not na(agedScore) ? agedScore >= 80 ? #00E676 : agedScore >= 65 ? #ffeb3b : #FF7043 : color.gray
         ageCol = isSignalExpired ? color.gray : not na(ageHours) and ageHours < 24 ? color.white : #ffeb3b
-        suggest = winRateB > winRateA ? "建議: 用翻轉平倉作主策略" : winRateA > winRateB ? "建議: 固定 " + str.tostring(holdBars) + " 棒出場" : "建議: 兩者差不多，優先看品質分數"
-        sugCol = winRateB > winRateA ? #00E676 : winRateA > winRateB ? #ffeb3b : color.gray
+        judgedC = winsC + lossesC
+        winRateC = judgedC > 0 ? winsC / judgedC * 100 : 0
+        avgPnlC = judgedC > 0 ? pnlSumC / judgedC : 0
+        suggest = "建議: Mode C 痛苦加碼為主策略"
+        sugCol = #FFAB00
         table.cell(t, 0, 0, "8zz反指標v2", text_color=color.white, text_size=size.small, bgcolor=color.new(#333333, 0))
         table.cell(t, 1, 0, assetProfile, text_color=color.white, text_size=size.small, bgcolor=color.new(#333333, 0))
         table.cell(t, 0, 1, "方向", text_color=color.gray, text_size=size.tiny)
@@ -2765,19 +2802,23 @@ if showPanel
         table.cell(t, 1, 6, riskText, text_color=color.white, text_size=size.small)
         table.cell(t, 0, 7, "濾網", text_color=color.gray, text_size=size.tiny)
         table.cell(t, 1, 7, filterCompact, text_color=color.white, text_size=size.tiny)
-        table.cell(t, 0, 8, "Mode A (固定" + str.tostring(holdBars) + "棒)", text_color=color.gray, text_size=size.tiny)
-        table.cell(t, 1, 8, str.tostring(winRateA, "#.0") + "%  " + str.tostring(winsA) + "W/" + str.tostring(lossesA) + "L", text_color=wrColA, text_size=size.small)
-        table.cell(t, 0, 9, "Mode B (翻轉平倉)", text_color=color.gray, text_size=size.tiny)
-        table.cell(t, 1, 9, str.tostring(winRateB, "#.0") + "%  " + str.tostring(winsB) + "W/" + str.tostring(lossesB) + "L", text_color=wrColB, text_size=size.small)
-        table.cell(t, 0, 10, "詳細戰績", text_color=color.gray, text_size=size.tiny)
-        table.cell(t, 1, 10, "hansai-art.github.io", text_color=#4FC3F7, text_size=size.tiny)
-        table.cell(t, 0, 11, suggest, text_color=sugCol, text_size=size.tiny)
-        table.cell(t, 1, 11, lastFilterText, text_color=color.gray, text_size=size.tiny)
-        table.cell(t, 0, 12, "情緒解讀", text_color=color.gray, text_size=size.tiny)
-        table.cell(t, 1, 12, "被套/停損→▲偏多 | 追漲/樂觀→▼偏空", text_color=color.new(#aaaaaa, 0), text_size=size.tiny)
+        table.cell(t, 0, 8, "⭐Mode C (痛苦加碼)", text_color=#FFAB00, text_size=size.tiny)
+        table.cell(t, 1, 8, str.tostring(winRateC, "#.0") + "%  " + str.tostring(winsC) + "W/" + str.tostring(lossesC) + "L 均" + str.tostring(avgPnlC, "+#.00") + "% 資產" + str.tostring(equityC, "#.0"), text_color=#FFAB00, text_size=size.small)
+        table.cell(t, 0, 9, "Mode A (固定" + str.tostring(holdBars) + "棒)", text_color=color.gray, text_size=size.tiny)
+        table.cell(t, 1, 9, str.tostring(winRateA, "#.0") + "%  " + str.tostring(winsA) + "W/" + str.tostring(lossesA) + "L", text_color=wrColA, text_size=size.small)
+        table.cell(t, 0, 10, "Mode B (翻轉平倉)", text_color=color.gray, text_size=size.tiny)
+        table.cell(t, 1, 10, str.tostring(winRateB, "#.0") + "%  " + str.tostring(winsB) + "W/" + str.tostring(lossesB) + "L", text_color=wrColB, text_size=size.small)
+        table.cell(t, 0, 11, "詳細戰績", text_color=color.gray, text_size=size.tiny)
+        table.cell(t, 1, 11, "hansai-art.github.io", text_color=#4FC3F7, text_size=size.tiny)
+        table.cell(t, 0, 12, suggest, text_color=sugCol, text_size=size.tiny)
+        table.cell(t, 1, 12, lastFilterText, text_color=color.gray, text_size=size.tiny)
+        table.cell(t, 0, 13, "情緒解讀", text_color=color.gray, text_size=size.tiny)
+        table.cell(t, 1, 13, "被套/停損→▲偏多 | 追漲/樂觀→▼偏空", text_color=color.new(#aaaaaa, 0), text_size=size.tiny)
 
 alertcondition(flipSignalNow and alertDir == 1, "8zz 多頭翻轉", "8zz 社群情緒反轉框架出現偏多翻轉訊號")
 alertcondition(flipSignalNow and alertDir == -1, "8zz 空頭翻轉", "8zz 社群情緒反轉框架出現偏空翻轉訊號")
 alertcondition(addSignalNow, "8zz 同向加碼", "8zz 社群情緒反轉框架出現同向加碼訊號")
 alertcondition(filteredSignalNow, "8zz 原始事件遭濾網擋下", "有事件觸發，但被目前濾網條件擋下")
 alertcondition(expiredNow, "8zz 訊號失效", "目前有效訊號已過期，等待下一次翻轉")
+alertcondition(modeCBuyNow, "8zz Mode C 痛苦加碼買入", "巴逆逆強恐慌且價格低於平均成本，Mode C 加碼買入")
+alertcondition(modeCSellNow, "8zz Mode C 亢奮賣出", "巴逆逆強亢奮，Mode C 全數賣出")

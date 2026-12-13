@@ -790,35 +790,46 @@ def build_stats(events: list[dict]) -> dict:
 
 
 def compute_mode_c(events: list[dict]) -> dict:
-    """Mode C 痛苦加碼 (long-only scale-in).
+    """Mode C 痛苦加碼 v2 (long-only capitulation scale-in).
 
-    How the indicator is actually traded profitably: only buy panic,
-    never short euphoria. Each consecutive bullish (her panic) event
-    adds one unit, lowering average cost while she keeps hurting;
-    exit the whole position when emotion flips bearish (she turns
-    euphoric / chasing). One episode = one trade.
+    Rules learned from backtest + how it is actually traded:
+    - Only buy her panic (strength>=2), never short her euphoria.
+    - Add only when price is BELOW current average cost: continuous
+      pain at lower prices is capitulation; adding into a rebound
+      chases price and raises cost.
+    - Each add is larger (strength x 1.5^n): deeper pain, bigger buy.
+    - Exit only on strong euphoria (bearish strength>=2); weak
+      one-star optimism is noise and exits profitable episodes early.
     """
     from collections import Counter
     episodes, cur = [], []
     for e in events:
         if e["direction"] == 1:
             cur.append(e)
-        elif cur:
-            episodes.append(cur); cur = []
+        elif e["strength"] >= 2 and cur:
+            episodes.append((cur, e)); cur = []
     open_episode = cur or None
     trades, curve, equity = [], [], 100.0
-    for ep in episodes:
+    for ep, flip in episodes:
         tick = Counter(e["ticker"] for e in ep).most_common(1)[0][0]
-        buys = [e for e in ep if e["ticker"] == tick and e.get("entry_price") and e["strength"] >= 2]
-        if not buys or not buys[-1].get("exit_price"):
+        buys = [e for e in ep if e["ticker"] == tick
+                and e.get("entry_price") and e["strength"] >= 2]
+        units = cost = 0.0; used = 0
+        for b in buys:
+            if units and b["entry_price"] >= cost / units:
+                continue
+            w = b["strength"] * (1.5 ** used)
+            units += w; cost += w * b["entry_price"]; used += 1
+        if not units:
             continue
-        avg_cost = (sum(e["entry_price"] * e["strength"] for e in buys)
-                    / sum(e["strength"] for e in buys))
-        pnl = (buys[-1]["exit_price"] / avg_cost - 1) * 100
+        avg_cost = cost / units
+        exit_price = (flip["entry_price"] if flip["ticker"] == tick
+                      else buys[-1]["exit_price"])
+        pnl = (exit_price / avg_cost - 1) * 100
         equity *= 1 + pnl / 100
         trades.append({"start": ep[0]["date"], "ticker": tick,
-                       "buys": len(buys), "pnl_pct": round(pnl, 2)})
-        curve.append({"date": buys[-1]["exit_date"], "value": round(equity, 2)})
+                       "buys": used, "pnl_pct": round(pnl, 2)})
+        curve.append({"date": flip["date"], "value": round(equity, 2)})
     wins = sum(1 for x in trades if x["pnl_pct"] > 0)
     return {
         "episodes": len(trades), "wins": wins,

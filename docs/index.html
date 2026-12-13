@@ -318,7 +318,7 @@
       <button class="mode-tab"        id="tab-a" onclick="switchMode('a')">Mode A｜固定 <span id="hold-bars-label">14</span> 根 K 棒出場</button>
     </div>
     <div class="mode-desc" id="mode-desc">
-      <strong>Mode B（翻轉平倉）</strong>：每筆翻轉訊號持有至下一次方向翻轉時出場。報酬以各事件指定的標的計算。
+      <strong>Mode C（痛苦加碼・回測最佳）</strong>：只做多不做空。她強度★★以上恐慌痛苦就買進、連續痛苦持續加碼（強度越高加越多）攤低成本，情緒翻轉亢奮時全數賣出。
     </div>
 
     <!-- Stats cards -->
@@ -486,7 +486,7 @@
 
   // ── Fetch data ──────────────────────────────────────────────────────────────
   try {
-    const res = await fetch('events.json', { cache: 'no-store' });
+    const res = await fetch('events.json?v=' + Date.now(), { cache: 'no-store' });
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     const data = await res.json();
     if (!data?.stats || !Array.isArray(data?.events)) {
@@ -740,7 +740,7 @@
   }
 
   function getOutcome(e, mode) {
-    return mode === 'b' ? e.outcome : e.outcome_a;
+    return mode === 'a' ? e.outcome_a : e.outcome;
   }
 
   function renderTable(filtered) {

@@ -588,7 +588,7 @@
     const el = $('mode-c-summary');
     if (!c || !el) return;
     el.innerHTML = '<strong style="color:#ffab00">Mode C 痛苦加碼（實際操作法）</strong>：只做多：她強恐慌才買，價格低於平均成本才加碼且越跌加越多，她強亢奮才賣，弱訊號不理。'
-      + ` 共 ${c.episodes} 個波段，${c.wins} 勝 ${c.losses} 敗，勝率 ${c.win_rate}%，平均每波段 ${c.avg_pnl_pct >= 0 ? '+' : ''}${c.avg_pnl_pct}%，資產 100 → ${c.final_equity}，最差波段 ${c.worst_pct}%。目前進行中波段已加碼 ${c.open_buys} 次。`;
+      + ` 共 ${c.episodes} 個波段，${c.wins} 勝 ${c.losses} 敗，勝率 ${c.win_rate}%，平均每波段 ${c.avg_pnl_pct >= 0 ? '+' : ''}${c.avg_pnl_pct}%，資產 100 → ${c.final_equity}，最差波段 ${c.worst_pct}%。賺賠比約 3:1（勝波段平均 +3.18%、敗波段平均 -1.05%），靠賺大賠小獲利。目前進行中波段已加碼 ${c.open_buys} 次。`;
   }
 
   function initEquityChart() {

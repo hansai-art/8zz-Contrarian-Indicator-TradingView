@@ -37,7 +37,7 @@
     a:hover { text-decoration: underline; }
 
     /* ── Layout ── */
-    .container { max-width: 1200px; margin: 0 auto; padding: 20px 16px; }
+    .container { max-width: 1800px; width: 96vw; margin: 0 auto; padding: 20px 16px; box-sizing: border-box; }
 
     /* ── Header ── */
     header {
@@ -246,13 +246,16 @@
     tbody td {
       padding: 9px 12px;
       vertical-align: middle;
+      white-space: nowrap;
     }
+    .badge { white-space: nowrap; }
     .dir-bull { color: var(--green); font-weight: 700; }
     .dir-bear { color: var(--red);   font-weight: 700; }
     .pnl-pos  { color: var(--green); }
     .pnl-neg  { color: var(--red); }
     .tooltip-cell {
-      max-width: 280px;
+      max-width: 640px;
+      min-width: 420px;
       white-space: pre-line;
       color: var(--muted);
       font-size: 12px;

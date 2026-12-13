@@ -313,7 +313,8 @@
 
     <!-- Mode tabs -->
     <div class="mode-tabs">
-      <button class="mode-tab active" id="tab-b" onclick="switchMode('b')">Mode B｜翻轉訊號出場</button>
+      <button class="mode-tab active" id="tab-c" onclick="switchMode('c')">⭐ Mode C｜痛苦加碼（回測最佳）</button>
+      <button class="mode-tab" id="tab-b" onclick="switchMode('b')">Mode B｜翻轉訊號出場</button>
       <button class="mode-tab"        id="tab-a" onclick="switchMode('a')">Mode A｜固定 <span id="hold-bars-label">14</span> 根 K 棒出場</button>
     </div>
     <div class="mode-desc" id="mode-desc">
@@ -453,7 +454,7 @@
   const $ = id => document.getElementById(id);
   let allEvents = [];
   let stats = {};
-  let currentMode = 'b'; // 'a' or 'b'
+  let currentMode = 'c'; // 'a' or 'b'
 
   function showError(message) {
     $('loading').style.display = 'none';
@@ -524,9 +525,12 @@
     currentMode = mode;
     $('tab-a').classList.toggle('active', mode === 'a');
     $('tab-b').classList.toggle('active', mode === 'b');
+    $('tab-c').classList.toggle('active', mode === 'c');
 
     const modeDescEl = $('mode-desc');
-    if (mode === 'b') {
+    if (mode === 'c') {
+      modeDescEl.innerHTML = '<strong>Mode C（痛苦加碼・回測最佳）</strong>：只做多不做空。她強度★★以上恐慌痛苦就買進、連續痛苦持續加碼（強度越高加越多）攤低成本，情緒翻轉亢奮時全數賣出。不設停利，抱到翻轉報酬最好。';
+    } else if (mode === 'b') {
       modeDescEl.innerHTML = '<strong>Mode B（翻轉平倉）</strong>：每筆翻轉訊號持有至下一次方向翻轉時出場。報酬以各事件指定的標的計算。';
     } else {
       modeDescEl.innerHTML = `<strong>Mode A（固定 ${holdBars} 棒）</strong>：每筆翻轉訊號進場後，持滿 ${holdBars} 根交易日出場。報酬以各事件指定的標的計算。`;
@@ -536,7 +540,7 @@
       el.style.display = mode === 'a' ? '' : 'none';
     });
     document.querySelectorAll('.col-mode-b').forEach(el => {
-      el.style.display = mode === 'b' ? '' : 'none';
+      el.style.display = mode !== 'a' ? '' : 'none';
     });
 
     renderStats(mode);
@@ -546,10 +550,10 @@
 
   // ── Stats cards ─────────────────────────────────────────────────────────────
   function renderStats(mode) {
-    const ms = mode === 'b' ? stats.mode_b : stats.mode_a;
+    const ms = mode === 'c' ? stats.mode_c : mode === 'b' ? stats.mode_b : stats.mode_a;
     if (!ms) return;
 
-    const hasResolved = ms.resolved_flips > 0;
+    const hasResolved = (ms.resolved_flips ?? ms.episodes ?? 0) > 0;
     if (hasResolved) {
       const winRateColor = ms.win_rate >= 60 ? 'var(--green)' : ms.win_rate >= 40 ? 'var(--yellow)' : 'var(--red)';
       $('s-winrate').textContent = formatPct(ms.win_rate, 1, false);
@@ -565,12 +569,12 @@
     }
     $('s-wins').textContent   = ms.wins;
     $('s-losses').textContent = ms.losses;
-    $('s-open').textContent   = ms.open_flips;
-    const modeLabel = mode === 'b' ? '勝率（翻轉出場）' : `勝率（固定 ${holdBars} 棒）`;
+    $('s-open').textContent   = ms.open_flips ?? (ms.open_buys ? 1 : 0);
+    const modeLabel = mode === 'c' ? '勝率（痛苦加碼波段）' : mode === 'b' ? '勝率（翻轉出場）' : `勝率（固定 ${holdBars} 棒）`;
     $('s-winrate-lbl').textContent = modeLabel;
   }
 
-  renderStats('b');
+  renderStats('c');
 
   // ── Equity Chart ─────────────────────────────────────────────────────────────
   let equityChartObj = null;

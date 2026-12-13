@@ -809,10 +809,11 @@ def compute_mode_c(events: list[dict]) -> dict:
     trades, curve, equity = [], [], 100.0
     for ep in episodes:
         tick = Counter(e["ticker"] for e in ep).most_common(1)[0][0]
-        buys = [e for e in ep if e["ticker"] == tick and e.get("entry_price")]
+        buys = [e for e in ep if e["ticker"] == tick and e.get("entry_price") and e["strength"] >= 2]
         if not buys or not buys[-1].get("exit_price"):
             continue
-        avg_cost = sum(e["entry_price"] for e in buys) / len(buys)
+        avg_cost = (sum(e["entry_price"] * e["strength"] for e in buys)
+                    / sum(e["strength"] for e in buys))
         pnl = (buys[-1]["exit_price"] / avg_cost - 1) * 100
         equity *= 1 + pnl / 100
         trades.append({"start": ep[0]["date"], "ticker": tick,

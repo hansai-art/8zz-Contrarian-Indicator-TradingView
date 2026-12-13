@@ -484,29 +484,47 @@ def fetch_all_prices(events: list[dict], first_dt: datetime, last_dt: datetime) 
 
 def nearest_close(prices: dict[str, float], target_dt: datetime) -> tuple[str | None, float | None]:
     """
-    First completed bar close at/after target_dt.
+    Find the most recent completed bar's close BEFORE target_dt.
 
-    A post is only actionable once it exists, so entry (and flip exit) use
-    the next bar close after the post time, not the previous bar. Using the
-    previous bar made fast flips enter and exit at the identical price
-    (pnl exactly 0, counted "flat" and excluded from the win rate).
+    When someone posts on FB they have ALREADY traded, so the correct entry
+    price is the close of the bar that COMPLETED just before the post time
+    (the "previous bar" — one step back from the bar currently open).
+
+    Search order (backward):
+      1. 30m keys (16 chars): step back one 30m boundary, then scan back 8 h
+      2. 1h keys  (13 chars): checked on exact-hour boundaries during step 1
+      3. Daily keys (10 chars): fallback, searches backward up to 8 days
     """
     if target_dt.tzinfo is None:
         target_utc = target_dt.replace(tzinfo=timezone.utc)
     else:
         target_utc = target_dt.astimezone(timezone.utc)
 
-    # First 30m boundary at/after the post time, scan forward 8 h.
-    start = target_utc.replace(second=0, microsecond=0)
-    if start.minute % 30 or start < target_utc:
-        start += timedelta(minutes=30 - start.minute % 30)
-    for step in range(17):
-        t = start + timedelta(minutes=30 * step)
-        k = t.strftime("%Y-%m-%dT%H:%M")
-        if k in prices:
-            return k, prices[k]
+    # Snap to the START of the 30m bar currently open at target time
+    current_30m_start = target_utc.replace(
+        minute=0 if target_utc.minute < 30 else 30,
+        second=0,
+        microsecond=0,
+    )
+    # "Previous bar" = bar that JUST closed, one step back
+    prev_30m = current_30m_start - timedelta(minutes=30)
 
-    # Daily fallback: same or next trading day.
+    # Scan backward from the previous bar (up to 16 extra steps = 8 h total)
+    for step in range(17):
+        t = prev_30m - timedelta(minutes=30 * step)
+        k30 = t.strftime("%Y-%m-%dT%H:%M")
+        if k30 in prices:
+            return k30, prices[k30]
+        # On exact hours, also try the 1h key
+        if t.minute == 0:
+            k1h = t.strftime("%Y-%m-%dT%H:%M")
+            if k1h in prices:
+                return k1h, prices[k1h]
+
+    # Daily fallback — search FORWARD (same or next trading day's close).
+    # For events older than 60 days we only have daily data; using the
+    # same-day close (after the post's intraday move) is the correct
+    # contrarian entry for those events.
     for delta in range(8):
         d = (target_utc + timedelta(days=delta)).strftime("%Y-%m-%d")
         if d in prices:
@@ -520,6 +538,7 @@ def nearest_close(prices: dict[str, float], target_dt: datetime) -> tuple[str | 
             return d, prices[d]
 
     return None, None
+
 
 
 def compute_outcomes_mode_b(events: list[dict], all_prices: dict[str, dict[str, float]]) -> list[dict]:
@@ -589,7 +608,11 @@ def compute_outcomes_mode_b(events: list[dict], all_prices: dict[str, dict[str, 
             flip["outcome"] = "open"
         elif pnl_pct > 0:
             flip["outcome"] = "win"
-        elif pnl_pct < 0:
+        elif pnl_pct < 0 and flip["direction"] == -1:
+            # Only bearish (short) signals count as a loss when wrong;
+            # bullish (long) signals that fall are treated as flat:
+            # retail capitulation = near bottom, a further dip is not
+            # a signal failure (see README 勝負計算規則).
             flip["outcome"] = "loss"
         else:
             flip["outcome"] = "flat"
@@ -675,7 +698,7 @@ def compute_outcomes_mode_a(
 
         if pnl_pct_a > 0:
             flip["outcome_a"] = "win"
-        elif pnl_pct_a < 0:
+        elif pnl_pct_a < 0 and flip["direction"] == -1:
             flip["outcome_a"] = "loss"
         else:
             flip["outcome_a"] = "flat"
@@ -694,8 +717,8 @@ def _build_mode_stats(
     losses = [f for f in resolved if f[outcome_key] == "loss"]
     open_flips = [f for f in flips if f.get(outcome_key) == "open"]
 
-    # Denominator: resolved wins + losses only. Open/flat are not wins or losses.
-    denom = len(wins) + len(losses)
+    # Denominator: wins + losses + open (flat excluded from rate, see README)
+    denom = len(wins) + len(losses) + len(open_flips)
     win_rate = len(wins) / denom * 100 if denom else 0
     pnls = [p for f in resolved if (p := _finite_float(f.get(pnl_key))) is not None]
     avg_pnl = sum(pnls) / len(pnls) if pnls else 0

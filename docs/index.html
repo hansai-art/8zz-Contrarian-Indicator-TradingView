@@ -417,6 +417,7 @@
           <tr>
             <th class="hide-mobile">#</th>
             <th>日期</th>
+            <th>巴逆逆情緒</th>
             <th>反指標訊號</th>
             <th>強度</th>
             <th>標的</th>
@@ -736,6 +737,7 @@
         <tr>
           <td class="hide-mobile" style="color:var(--muted)">${idx + 1}</td>
           <td style="white-space:nowrap">${e.date}</td>
+          <td style="white-space:nowrap;color:var(--muted)">${e.direction === 1 ? '恐慌痛苦 · 偏空' : '亢奮追漲 · 偏多'}</td>
           <td class="${dirClass}">${e.dir_label}</td>
           <td>${e.strength_label}</td>
           <td class="${tickerCls}">${tickerLabel}</td>
